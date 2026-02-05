@@ -1,18 +1,30 @@
 package uce.edu.web.api.auth.Interfaces;
 
-import java.time.Instant;
-import java.util.Set;
-
-import io.smallrye.jwt.build.Jwt;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.FormParam;
-import jakarta.ws.rs.POST;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
+@Path("/autorizacion")
+public class AuthResource {
 
-@Path("/auth")
+    @Inject
+    AuthService authService;
+
+    @GET
+    @Path("/token")
+    @Produces(MediaType.APPLICATION_JSON)
+    public TokenResponse token(
+            @QueryParam("username") String username,
+            @QueryParam("password") String password) {
+        return authService.authenticate(username, password);
+    }
+}
+
+
+/*@Path("/auth")
 @Produces(MediaType.APPLICATION_JSON)
 public class AuthResource {
 
